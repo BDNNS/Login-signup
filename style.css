@@ -1,0 +1,348 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: #0d1117;
+    color: #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 20%),
+        radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.1) 0%, transparent 30%);
+}
+
+
+/* ========================================
+   TASKFLOW BRAND (TOP CENTER)
+======================================== */
+
+.top-brand {
+    position: absolute;
+    top: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.7));
+    animation: float 3s ease-in-out infinite
+}
+
+.brand-logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+.brand-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+}
+
+/* Glow animation */
+@keyframes glow {
+    from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.7); }
+    to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.9); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .top-brand {
+        top: 1.5rem;
+    }
+    .brand-title {
+        font-size: 1.5rem;
+    }
+    .brand-logo {
+        width: 32px;
+        height: 32px;
+    }
+    .brand-logo svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+/* ========================================
+   BACKGROUND "TaskFlow" TEXT + SMALL LOGO
+======================================== */
+
+/* Large background text */
+.bg-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12rem;
+    font-weight: 900;
+    color: rgba(59, 130, 246, 0.05);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    text-shadow: 
+        0 0 30px rgba(59, 130, 246, 0.1),
+        0 0 60px rgba(139, 92, 246, 0.05);
+    opacity: 0.3;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Small logo inside card */
+.logo-container {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 0.75rem;
+    background: linear-gradient(135deg, #3b82f6, #a855f7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    animation: pulse 2s infinite;
+}
+
+.logo svg {
+    width: 28px;
+    height: 28px;
+    color: white;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+    50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
+}
+
+/* === Container & Card === */
+.container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.card {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 2.5rem 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(59, 130, 246, 0.2),
+        0 0 30px rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+    z-index: -1;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(59, 130, 246, 0.3),
+        0 0 40px rgba(139, 92, 246, 0.2);
+}
+
+/* === Header === */
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header h1 {
+    color: white;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    color: #9ca3af;
+    font-size: 0.95rem;
+}
+
+/* === Form Group === */
+.form-group {
+    position: relative;
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    color: #9ca3af;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 3rem;
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 0.75rem;
+    color: #e2e8f0;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-group input::placeholder {
+    color: #64748b;
+}
+
+.form-group input:focus {
+    border-color: #3b82f6;
+    background: rgba(30, 41, 59, 0 g);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* === Input Icons (Add to HTML) === */
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+
+.form-group input:focus ~ .input-icon {
+    color: #3b82f6;
+}
+
+/* === Password Toggle === */
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-btn {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #6b7280;
+    font-size: 0.875rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    transition: color 0.3s ease;
+}
+
+.toggle-btn:hover {
+    color: #3b82f6;
+}
+
+
+.forgot-link {
+    color: #93c5fd;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+    color: #60a5fa;
+    text-decoration: underline;
+}
+
+/* === Submit Button === */
+.submit-btn {
+    width: 100%;
+    padding: 0.875rem;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    margin-top: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.5);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* === Sign Up / Login Link === */
+.signup-text {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #9ca3af;
+}
+
+.signup-link {
+    color: #93c5fd;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 0.25rem;
+    transition: color 0.3s ease;
+}
+
+.signup-link:hover {
+    color: #60a5fa;
+    text-decoration: underline;
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+    .card {
+        padding: 2rem 1.5rem;
+        border-radius: 1.25rem;
+    }
+    .header h1 {
+        font-size: 1.5rem;
+    }
+}
+
+body:has(#signupForm) .form-group,
+body:has(#signupForm) .form-group + .form-group {
+    margin-bottom: 0.35rem !important; /* Smaller gap */
+}
